@@ -1,0 +1,14 @@
+node_modules
+dist
+.vite
+coverage
+.codex_tmp
+.DS_Store
+.env
+.env.*
+!.env.example
+.openai/hosting.json
+
+# SoundFonts are distributed as optional GitHub Release assets, not Git blobs.
+public/soundfonts/**/*.sf2
+public/soundfonts/**/*.sf3

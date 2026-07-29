@@ -1,0 +1,339 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   INSECTRA — Global Tokens (design.md §2 / §3 / §5)
+   暖调深色系 Pixel-Industrial 主题
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* --- §2.1 核心色板 --- */
+    --bg-void: #0E0B08;
+    --bg-app: #16110C;
+    --bg-panel: #1F1811;
+    --bg-raised: #2A2016;
+    --bg-inset: #120D09;
+    --line: #3A2D1E;
+    --line-strong: #54402A;
+    --cream: #EFE3CE;
+    --cream-dim: #B3A184;
+    --cream-mute: #6E5F4A;
+    --amber: #F08A2E;
+    --amber-hi: #FFAB5C;
+    --amber-deep: #B35A17;
+    --signal-good: #9AB84E;
+    --signal-edge: #E8B23A;
+    --signal-chaos: #E8542E;
+
+    /* --- §2.2 物种身份色 --- */
+    --sp-drum: #E05A3A;
+    --sp-bass: #E8A33A;
+    --sp-chord: #8FA653;
+    --sp-lead: #5FA8A0;
+
+    /* --- 硬阴影规格（§5.1）--- */
+    --shadow-key: 3px 3px 0 rgba(0, 0, 0, 0.55);
+    --shadow-key-pressed: 1px 1px 0 rgba(0, 0, 0, 0.55);
+    --shadow-amber: 3px 3px 0 var(--amber-deep);
+    --shadow-amber-pressed: 1px 1px 0 var(--amber-deep);
+    --shadow-pop: 4px 4px 0 rgba(0, 0, 0, 0.5);
+
+    /* --- shadcn 兼容映射（暖暗色）--- */
+    --background: 27 33% 6%;
+    --foreground: 37 38% 87%;
+    --card: 30 30% 9%;
+    --card-foreground: 37 38% 87%;
+    --popover: 30 30% 9%;
+    --popover-foreground: 37 38% 87%;
+    --primary: 28 85% 56%;
+    --primary-foreground: 27 68% 6%;
+    --secondary: 32 33% 13%;
+    --secondary-foreground: 37 38% 87%;
+    --muted: 32 33% 13%;
+    --muted-foreground: 37 17% 61%;
+    --accent: 32 33% 13%;
+    --accent-foreground: 37 38% 87%;
+    --destructive: 13 74% 55%;
+    --destructive-foreground: 37 38% 87%;
+    --border: 30 32% 17%;
+    --input: 30 32% 17%;
+    --ring: 28 85% 56%;
+    --radius: 0.125rem;
+    --sidebar-background: 30 30% 9%;
+    --sidebar-foreground: 37 38% 87%;
+    --sidebar-primary: 28 85% 56%;
+    --sidebar-primary-foreground: 27 68% 6%;
+    --sidebar-accent: 32 33% 13%;
+    --sidebar-accent-foreground: 37 38% 87%;
+    --sidebar-border: 30 32% 17%;
+    --sidebar-ring: 28 85% 56%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background-color: var(--bg-app);
+    color: var(--cream);
+    font-family: "Space Grotesk", "Noto Sans SC", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 焦点态（§7）：2px amber 外描边，键盘可达 */
+  :focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 1px;
+  }
+
+  ::selection {
+    background: var(--amber);
+    color: #1A1005;
+  }
+
+  /* 滚动条（§5.3）：8px 方帽（Chromium 下式；Firefox 用 scrollbar-* 标准属性） */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) var(--bg-inset);
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-inset);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 0;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--amber-deep);
+  }
+  ::-webkit-scrollbar-corner {
+    background: var(--bg-inset);
+  }
+}
+
+@layer components {
+  /* ============================================================
+     §3 字体工具类
+     ============================================================ */
+
+  /* 像素显示体：Logo / 读数 / 分区标签 / 气泡 / 微标签 */
+  .font-pixel {
+    font-family: "Press Start 2P", monospace;
+  }
+  /* 工业无衬线：正文 / 按钮主标签 */
+  .font-sans-ind {
+    font-family: "Space Grotesk", "Noto Sans SC", sans-serif;
+  }
+  /* 等宽数据体：时间码 / 标签串 / 日志 */
+  .font-mono-data {
+    font-family: "IBM Plex Mono", "Noto Sans SC", monospace;
+  }
+
+  /* Logo：Press Start 2P 16px, ls 2px */
+  .text-logo {
+    font-family: "Press Start 2P", monospace;
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+  /* 大读数：BPM / 小节计数 20–24px */
+  .text-readout-lg {
+    font-family: "Press Start 2P", monospace;
+    font-size: 22px;
+  }
+  /* 面板标题：10px 全大写 ls 1px，--cream-dim */
+  .text-panel-title {
+    font-family: "Press Start 2P", monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+  }
+  /* 数据/标签串：IBM Plex Mono 11–12px */
+  .text-data {
+    font-family: "IBM Plex Mono", "Noto Sans SC", monospace;
+    font-size: 11px;
+  }
+  /* 微型标签（LED 旁）：10px 全大写 tracking 0.08em */
+  .text-micro {
+    font-family: "Space Grotesk", "Noto Sans SC", sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ============================================================
+     §5 Pixel-Industrial 共享皮肤工具
+     ============================================================ */
+
+  /* 硬阴影按键基座（PixelKey / AmberKey 共用结构） */
+  .pixel-key {
+    border: 2px solid var(--line-strong);
+    border-radius: 2px;
+    background-color: var(--bg-raised);
+    color: var(--cream);
+    box-shadow: var(--shadow-key);
+    transition: background-color 60ms ease-out, transform 60ms ease-out, box-shadow 60ms ease-out;
+    user-select: none;
+  }
+  .pixel-key:hover:not(:disabled) {
+    background-color: var(--line);
+  }
+  .pixel-key:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: var(--shadow-key-pressed);
+  }
+  .pixel-key:disabled {
+    color: var(--cream-mute);
+    cursor: not-allowed;
+  }
+
+  .pixel-key-amber {
+    background-color: var(--amber);
+    color: #1A1005;
+    box-shadow: var(--shadow-amber);
+  }
+  .pixel-key-amber:hover:not(:disabled) {
+    background-color: var(--amber-hi);
+  }
+  .pixel-key-amber:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: var(--shadow-amber-pressed);
+  }
+  .pixel-key-amber:disabled {
+    background-color: var(--amber-deep);
+    color: rgba(26, 16, 5, 0.5);
+  }
+
+  /* 直角像素分段切换（LEDToggle） */
+  .pixel-toggle {
+    border: 2px solid var(--line-strong);
+    border-radius: 0;
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.55);
+  }
+  .pixel-toggle-segment {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-left: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    transition:
+      color 80ms steps(2, end),
+      background-color 80ms steps(2, end),
+      transform 60ms steps(2, end);
+  }
+  .pixel-toggle-segment:first-child {
+    border-left: 0;
+  }
+  .pixel-toggle-segment:hover {
+    background-color: var(--bg-raised);
+  }
+  .pixel-toggle-segment:active {
+    transform: translate(1px, 1px);
+  }
+  .pixel-toggle-segment:focus-visible {
+    z-index: 2;
+    outline: 2px solid var(--amber);
+    outline-offset: -2px;
+  }
+  .pixel-toggle-segment[data-state="active"] {
+    background-color: var(--bg-raised);
+    box-shadow: inset 0 -2px 0 var(--amber);
+    animation: pixel-toggle-engage 180ms steps(3, end);
+  }
+  .pixel-toggle-segment::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    height: 2px;
+    content: "";
+    background-color: var(--amber-hi);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .pixel-toggle-segment[data-state="active"]::after {
+    animation: pixel-toggle-scan 180ms steps(4, end) forwards;
+  }
+  .pixel-toggle-led {
+    border-radius: 0;
+    transition:
+      background-color 80ms steps(2, end),
+      box-shadow 80ms steps(2, end);
+  }
+
+  @keyframes pixel-toggle-engage {
+    0% {
+      transform: translateY(1px);
+      background-color: var(--bg-inset);
+    }
+    45% {
+      transform: translateY(-1px);
+      background-color: var(--line);
+    }
+    100% {
+      transform: translateY(0);
+      background-color: var(--bg-raised);
+    }
+  }
+
+  @keyframes pixel-toggle-scan {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* LCD 数码读数窗内槽（§5.2） */
+  .lcd-inset {
+    background-color: var(--bg-inset);
+    border: 1px solid var(--line);
+    box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.6);
+  }
+
+  /* 扫描线叠加（仅舞台用，§2.3） */
+  .scanlines {
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 1px,
+      rgba(0, 0, 0, 0.08) 1px,
+      rgba(0, 0, 0, 0.08) 3px
+    );
+  }
+
+  /* 像素渲染 */
+  .pixelated {
+    image-rendering: pixelated;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanlines {
+    background-image: none;
+  }
+  .pixel-toggle-segment,
+  .pixel-toggle-segment::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .pixel-toggle-segment[data-state="active"]::after {
+    transform: scaleX(1);
+  }
+}
